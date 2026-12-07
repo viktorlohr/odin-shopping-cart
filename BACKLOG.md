@@ -7,9 +7,9 @@
 - [x] feat(ui): add basic navbar ui
 - [x] feat(routes): add routing
 - [x] fix: fakeData.ts to kebab-case
-- [x] feat(ui): add basic ui for shop item card
-- [ ] feat(logic): add cartItems state to root component
-- [ ] feat(ui/logic): add add-to-cart functionality
+- [x] feat(shop): add basic ui for shop item card
+- [x] feat(cart): add cart item and state
+- [ ] feat(cart-logic): add add-to-cart functionality
 - [ ] feat(ui): add cart page that displays the cart items
 
 ## Later
