@@ -6,6 +6,7 @@
 - [x] chore(fake-data): add two fake items
 - [ ] feat(ui): add basic navbar ui
 - [ ] feat(routes): add routing
+- [ ] fix: fakeData.ts to kebab-case
 
 ## Later
 
