@@ -2,7 +2,7 @@
 
 ## Next
 
-- [ ] chore(types): add schemas for shop item
+- [ ] chore(types): add schemas for shop item according to fake api
 - [ ] chore(fake-data): add two fake items
 - [ ] feat(ui): add basic ui for shop item card
 
