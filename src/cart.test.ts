@@ -1,4 +1,4 @@
-import { addItemToCart, removeItemFromCart } from "./cart";
+import { addItemToCart, countCartItems, removeItemFromCart } from "./cart";
 import type { CartItem, ShopItemBase } from "./types";
 
 const item: ShopItemBase = { id: 1, title: "Foo", price: 42 };
@@ -48,5 +48,19 @@ describe("removeItemFromCart", () => {
     const result = removeItemFromCart(1, [otherCartItem]);
 
     expect(result).toEqual([otherCartItem]);
+  });
+});
+
+describe("countCartItems", () => {
+  it("should return 0 when there are no items in the cart", () => {
+    const result = countCartItems([]);
+
+    expect(result).toEqual(0);
+  });
+
+  it("should return the total amount of items in the cart", () => {
+    const result = countCartItems([cartItem, otherCartItem]);
+
+    expect(result).toEqual(4);
   });
 });

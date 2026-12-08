@@ -32,3 +32,7 @@ export function removeItemFromCart(
     )
     .filter((item) => item.quantity > 0);
 }
+
+export function countCartItems(cartItems: CartItem[]): number {
+  return cartItems.reduce((acc, item) => item.quantity + acc, 0);
+}
