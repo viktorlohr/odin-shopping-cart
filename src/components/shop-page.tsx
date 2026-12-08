@@ -1,23 +1,49 @@
 import { useEffect, useState } from "react";
-import { fakeItems } from "../fake-data";
 import type { ShopItem } from "../types";
 import ShopItemCard from "./shop-item-card";
 import { useOutletContext } from "react-router";
 import type { AppContext } from "../App";
 import { addItemToCart } from "../cart";
 
-export default function ShopPage() {
+const useShopItems = () => {
   const [shopItems, setShopItems] = useState<ShopItem[]>([]);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    fetch("https://fakestoreapi.com/products")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("server error");
+        }
+        return response.json();
+      })
+      .then(setShopItems)
+      .catch((error) => {
+        if (error.name === "AbortError") return;
+        setError(error.message);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
+  }, []);
+
+  return { shopItems, error, loading };
+};
+
+export default function ShopPage() {
+  const { shopItems, error, loading } = useShopItems();
   const { setCartItems } = useOutletContext<AppContext>();
 
   const handleAdd = (item: ShopItem) => {
     setCartItems((cartItems) => addItemToCart(item, cartItems));
   };
 
-  useEffect(() => {
-    // TODO: real API call
-    setShopItems(fakeItems);
-  }, []);
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Something went wrong: {error}</p>;
 
   return (
     <>

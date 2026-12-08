@@ -8,9 +8,8 @@ export type AppContext = {
   setCartItems: React.Dispatch<React.SetStateAction<CartItem[]>>;
 };
 
-const [cartItems, setCartItems] = useState<CartItem[]>([]);
-
 export default function App() {
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
   return (
     <>
       <Navbar />
