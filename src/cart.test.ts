@@ -7,20 +7,20 @@ const cartItem: CartItem = { ...item, quantity: 1 };
 const otherCartItem: CartItem = { ...otherItem, quantity: 3 };
 
 describe("addItemToCart", () => {
-  it("appends a new item to the array with quantity 1", () => {
-    const result = addItemToCart(otherItem, [cartItem]);
+  it("appends a new item to the array with quantity count", () => {
+    const result = addItemToCart(otherItem, 2, [cartItem]);
 
-    expect(result).toEqual([cartItem, { ...otherItem, quantity: 1 }]);
+    expect(result).toEqual([cartItem, { ...otherItem, quantity: 2 }]);
   });
 
-  it("increments the quantity on an existing item", () => {
-    const result = addItemToCart(item, [cartItem]);
+  it("increases the quantity on an existing item", () => {
+    const result = addItemToCart(item, 2, [cartItem]);
 
-    expect(result).toEqual([{ ...cartItem, quantity: 2 }]);
+    expect(result).toEqual([{ ...cartItem, quantity: 3 }]);
   });
 
-  it("leaves other items untouched when incrementing", () => {
-    const result = addItemToCart(item, [cartItem, otherCartItem]);
+  it("leaves other items untouched when increasing count", () => {
+    const result = addItemToCart(item, 1, [cartItem, otherCartItem]);
 
     expect(result).toEqual([{ ...cartItem, quantity: 2 }, otherCartItem]);
   });

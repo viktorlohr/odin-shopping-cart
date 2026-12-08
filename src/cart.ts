@@ -1,24 +1,30 @@
 import type { CartItem, ShopItemBase } from "./types";
 
-function createNewCartItem({ id, title, price }: ShopItemBase): CartItem {
+function createNewCartItem(
+  { id, title, price }: ShopItemBase,
+  count: number,
+): CartItem {
   return {
     id,
     title,
     price,
-    quantity: 1,
+    quantity: count,
   };
 }
 
 export function addItemToCart(
   shopItem: ShopItemBase,
+  count: number,
   cartItems: CartItem[],
 ): CartItem[] {
   if (!cartItems.some((item) => item.id === shopItem.id)) {
-    return [...cartItems, createNewCartItem(shopItem)];
+    return [...cartItems, createNewCartItem(shopItem, count)];
   }
 
   return cartItems.map((item) =>
-    item.id === shopItem.id ? { ...item, quantity: item.quantity + 1 } : item,
+    item.id === shopItem.id
+      ? { ...item, quantity: item.quantity + count }
+      : item,
   );
 }
 

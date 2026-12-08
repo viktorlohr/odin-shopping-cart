@@ -38,8 +38,8 @@ export default function ShopPage() {
   const { shopItems, error, loading } = useShopItems();
   const { setCartItems } = useOutletContext<AppContext>();
 
-  const handleAdd = (item: ShopItem) => {
-    setCartItems((cartItems) => addItemToCart(item, cartItems));
+  const handleAdd = (item: ShopItem, count: number) => {
+    setCartItems((cartItems) => addItemToCart(item, count, cartItems));
   };
 
   if (loading) return <p>Loading...</p>;
@@ -51,7 +51,7 @@ export default function ShopPage() {
       <div className="flex gap-4">
         {shopItems.map((item) => (
           <ShopItemCard
-            handleAdd={() => handleAdd(item)}
+            handleAdd={(count) => handleAdd(item, count)}
             key={item.id}
             shopItem={item}
           />
