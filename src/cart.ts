@@ -1,10 +1,6 @@
 import type { CartItem, ShopItemBase } from "./types";
 
-export function createNewCartItem({
-  id,
-  title,
-  price,
-}: ShopItemBase): CartItem {
+function createNewCartItem({ id, title, price }: ShopItemBase): CartItem {
   return {
     id,
     title,
