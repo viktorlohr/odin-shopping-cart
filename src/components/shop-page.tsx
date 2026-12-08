@@ -6,7 +6,7 @@ import { useOutletContext } from "react-router";
 import type { AppContext } from "../App";
 import { addItemToCart } from "../cart";
 
-export default function Shop() {
+export default function ShopPage() {
   const [shopItems, setShopItems] = useState<ShopItem[]>([]);
   const { setCartItems } = useOutletContext<AppContext>();
 

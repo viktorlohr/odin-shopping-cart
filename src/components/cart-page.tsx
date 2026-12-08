@@ -2,7 +2,7 @@ import { useOutletContext } from "react-router";
 import CartItemCard from "./cart-item-card";
 import type { AppContext } from "../App";
 
-export default function Cart() {
+export default function CartPage() {
   const { cartItems } = useOutletContext<AppContext>();
 
   return (
