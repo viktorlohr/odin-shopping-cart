@@ -1,6 +1,10 @@
-import type { CartItem, ShopItem } from "./types";
+import type { CartItem, ShopItemBase } from "./types";
 
-export function createNewCartItem({ id, title, price }: ShopItem): CartItem {
+export function createNewCartItem({
+  id,
+  title,
+  price,
+}: ShopItemBase): CartItem {
   return {
     id,
     title,
@@ -10,7 +14,7 @@ export function createNewCartItem({ id, title, price }: ShopItem): CartItem {
 }
 
 export function addItemToCart(
-  shopItem: ShopItem,
+  shopItem: ShopItemBase,
   cartItems: CartItem[],
 ): CartItem[] {
   if (!cartItems.some((item) => item.id === shopItem.id)) {
