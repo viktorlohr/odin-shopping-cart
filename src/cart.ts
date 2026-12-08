@@ -21,3 +21,14 @@ export function addItemToCart(
     item.id === shopItem.id ? { ...item, quantity: item.quantity + 1 } : item,
   );
 }
+
+export function removeItemFromCart(
+  id: number,
+  cartItems: CartItem[],
+): CartItem[] {
+  return cartItems
+    .map((item) =>
+      item.id === id ? { ...item, quantity: item.quantity - 1 } : item,
+    )
+    .filter((item) => item.quantity > 0);
+}

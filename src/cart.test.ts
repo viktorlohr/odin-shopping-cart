@@ -1,12 +1,12 @@
-import { addItemToCart } from "./cart";
+import { addItemToCart, removeItemFromCart } from "./cart";
 import type { CartItem, ShopItemBase } from "./types";
 
-describe("addItemToCart", () => {
-  const item: ShopItemBase = { id: 1, title: "Foo", price: 42 };
-  const otherItem: ShopItemBase = { id: 2, title: "Bar", price: 123 };
-  const cartItem: CartItem = { ...item, quantity: 1 };
-  const otherCartItem: CartItem = { ...otherItem, quantity: 3 };
+const item: ShopItemBase = { id: 1, title: "Foo", price: 42 };
+const otherItem: ShopItemBase = { id: 2, title: "Bar", price: 123 };
+const cartItem: CartItem = { ...item, quantity: 1 };
+const otherCartItem: CartItem = { ...otherItem, quantity: 3 };
 
+describe("addItemToCart", () => {
   it("appends a new item to the array with quantity 1", () => {
     const result = addItemToCart(otherItem, [cartItem]);
 
@@ -23,5 +23,30 @@ describe("addItemToCart", () => {
     const result = addItemToCart(item, [cartItem, otherCartItem]);
 
     expect(result).toEqual([{ ...cartItem, quantity: 2 }, otherCartItem]);
+  });
+});
+
+describe("removeItemFromCart", () => {
+  it("removes the item if quantity = 1", () => {
+    const result = removeItemFromCart(1, [cartItem]);
+    expect(result).toEqual([]);
+  });
+
+  it("decrements the quantity if quantity > 1", () => {
+    const result = removeItemFromCart(2, [otherCartItem]);
+
+    expect(result).toEqual([{ ...otherCartItem, quantity: 2 }]);
+  });
+
+  it("leaves other items untouched when decrementing", () => {
+    const result = removeItemFromCart(2, [cartItem, otherCartItem]);
+
+    expect(result).toEqual([cartItem, { ...otherCartItem, quantity: 2 }]);
+  });
+
+  it("returns cart unchanged when id not found", () => {
+    const result = removeItemFromCart(1, [otherCartItem]);
+
+    expect(result).toEqual([otherCartItem]);
   });
 });
