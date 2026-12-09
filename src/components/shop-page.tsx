@@ -47,8 +47,8 @@ export default function ShopPage() {
 
   return (
     <>
-      <h1>Shop</h1>
-      <div className="flex gap-4">
+      <h1 className="text-2xl ">Welcome to our shop!</h1>
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4">
         {shopItems.map((item) => (
           <ShopItemCard
             handleAdd={(count) => handleAdd(item, count)}

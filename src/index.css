@@ -5,3 +5,10 @@ body {
   padding: 6px;
   margin: 0 auto;
 }
+
+@layer components {
+  .btn-primary {
+    @apply ml-auto rounded-xl shadow-2xl hover:scale-110 p-2 bg-sky-600 active:scale-90
+              transition-transform duration-200 text-white;
+  }
+}

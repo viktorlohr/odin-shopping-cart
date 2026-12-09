@@ -7,7 +7,16 @@ export default function CartPage() {
 
   return (
     <>
-      <h1>Cart</h1>
+      <h1 className="text-2xl mt-5">
+        {cartItems.length !== 0 ? (
+          <span>Your cart contains the following items:</span>
+        ) : (
+          <span>
+            It looks like there is nothing in your cart yet! Visit the shop to
+            add something!
+          </span>
+        )}
+      </h1>
       <div>
         {cartItems.map((item) => (
           <CartItemCard key={item.id} cartItem={item} />
